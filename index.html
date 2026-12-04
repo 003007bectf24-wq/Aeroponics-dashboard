@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aeroponics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>🌱 AeroMonitor</h2>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#sensors">Sensors</a>
+                <a href="#devices">Device Status</a>
+                <a href="#alarm">Alarm</a>
+                <a href="#history">History</a>
+                <a href="#camera">Live Camera</a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+
+
+            <header class="top-header" id="dashboard">
+                <div class="digital-clock">
+                    <h2 id="current-time">00:00:00</h2>
+                    <p id="current-date">Loading date...</p>
+                </div>
+
+                <div>
+                    <h1>Aeroponics Monitoring Dashboard</h1>
+                    <p>Real-Time Plant Monitoring System</p>
+                </div>
+
+                <div class="system-status">
+                    🟢 System Online
+                </div>
+
+            </header>
+            <!-- System Overview -->
+            <section class="overview-section">
+                <h2>System Overview</h2>
+
+                <div class="overview-grid">
+
+                    <div class="overview-card">
+                        <h3>🌡️ Total Sensors</h3>
+                        <h1>4</h1>
+                        <p>Monitoring Sensors</p>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>⚙️ Devices</h3>
+                        <h1 id="overview-devices">3</h1>
+                        <p>Connected Devices</p>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>🟢 System</h3>
+                        <h1>Online</h1>
+                        <p>Dashboard Status</p>
+                    </div>
+
+                    <div class="overview-card">
+                        <h3>📷 Camera</h3>
+                        <h1 id="overview-camera">Live</h1>
+                        <p>Camera Status</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Sensor Monitoring Section -->
+
+            <section class="sensors-section" id="sensors">
+
+                <h2>Sensor Readings</h2>
+
+                <div class="sensor-grid">
+
+                    <div class="sensor-card">
+                        <h3>Temperature</h3>
+                        <p id="temperature-status" class="sensor-status">
+                            🟢 Normal
+                        </p>
+                        <h1 id="temperature-value">25 °C</h1>
+                        <p>Air Temperature</p>
+                    </div>
+
+                    <div class="sensor-card">
+                        <h3>💧 Humidity</h3>
+                        <p id="humidity-status" class="sensor-status">
+                            🟢 Normal
+                        </p>
+                        <h1 id="humidity-value">65 %</h1>
+                        <p>Air Humidity</p>
+                    </div>
+
+                    <div class="sensor-card">
+                        <h3>🧪 pH Level</h3>
+                        <p id="ph-status" class="sensor-status">
+                            🟢 Normal
+                        </p>
+                        <h1 id="ph-value">6.2</h1>
+                        <p>Water pH</p>
+                    </div>
+
+                    <div class="sensor-card">
+                        <h3>🌊 TDS Level</h3>
+                        <p id="tds-status" class="sensor-status">
+                            🟢 Normal
+                        </p>
+                        <h1 id="tds-value">850 ppm</h1>
+                        <p>Nutrient Concentration</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Device Status Section -->
+
+            <section class="devices-section" id="devices">
+
+                <h2>Device Status</h2>
+
+                <div class="device-grid">
+
+                    <div class="device-card">
+                        <h3>💧 Water Pump</h3>
+                        <p class="status-on" id="pump-status">● ON</p>
+                    </div>
+
+                    <div class="device-card">
+                        <h3>💡 Grow Lights</h3>
+                        <p class="status-on" id="lights-status">● ON</p>
+                    </div>
+
+                    <div class="device-card">
+                        <h3>🌀 Exhaust Fan</h3>
+                        <p class="status-off" id="fan-status">● OFF</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Alarm Section -->
+
+            <section class="alarm-section" id="alarm">
+
+                <h2>System Alerts & Notifications</h2>
+
+                <div class="alarm-card">
+
+                    <div class="alarm-icon">
+                        🔔
+                    </div>
+
+                    <div class="alarm-content">
+                        <h3>System Status</h3>
+                        <div id="alarm-message">
+                            <p>All systems are working normally.</p>
+                        </div>
+                        </p>
+                    </div>
+
+                    <span class="alarm-status">
+                        NORMAL
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- Sensor History Section -->
+
+            <section class="history-section" id="history">
+
+                <h2>Sensor History</h2>
+
+                <div class="history-card">
+
+                    <h3>Recent Sensor Readings</h3>
+                    <button id="download-history">⬇ Download History</button>
+
+                    <table id="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>pH</th>
+                                <th>TDS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>09:00 AM</td>
+                                <td>24 °C</td>
+                                <td>60 %</td>
+                                <td>6.1</td>
+                                <td>820 ppm</td>
+                            </tr>
+
+                            <tr>
+                                <td>10:00 AM</td>
+                                <td>25 °C</td>
+                                <td>65 %</td>
+                                <td>6.2</td>
+                                <td>850 ppm</td>
+                            </tr>
+
+                            <tr>
+                                <td>11:00 AM</td>
+                                <td>26 °C</td>
+                                <td>63 %</td>
+                                <td>6.3</td>
+                                <td>870 ppm</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Temperature History Graph -->
+
+                <div class="graph-card">
+
+                    <h3>Temperature History</h3>
+
+                    <canvas id="temperatureChart"></canvas>
+
+                </div>
+                <!-- Humidity History Graph -->
+                <div class="graph-card">
+                    <h3>Humidity History</h3>
+                    <canvas id="humidityChart"></canvas>
+                </div>
+                <!-- pH History Graph -->
+                <div class="graph-card">
+                    <h3>pH History</h3>
+                    <canvas id="phChart"></canvas>
+                </div>
+                <!-- TDS History Graph -->
+                <div class="graph-card">
+                    <h3>TDS History</h3>
+                    <canvas id="tdsChart"></canvas>
+                </div>
+
+            </section>
+            <!-- Live Camera Section -->
+            <section class="camera-section" id="camera">
+                <h2>Live Camera Monitoring</h2>
+
+                <div class="camera-card">
+                    <div class="camera-placeholder">
+                        <video id="camera-feed" autoplay playsinline muted></video>
+                        <p id="camera-message">Camera is waiting for connection...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
